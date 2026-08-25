@@ -40,7 +40,7 @@ The system uses three main functions:
 1. Set up a MySQL database with the `rooms`, `reservations`, and `bills` tables
 2. Install dependencies: `pip install mysql-connector-python`
 3. Update database credentials in the connection setup
-4. Run the script: `python hotel_management.py`
+4. Run the script: `python hms.py`
 
 ## Future Improvements
 
