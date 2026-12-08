@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Front desk</h1>
+<p class="muted">Check which rooms are free, book a guest, and print the bill at checkout.</p>
+<div class="stats">
+  <div class="stat"><b>{{ stats.free|int }} of {{ stats.total }}</b><span>rooms free tonight</span></div>
+  <div class="stat"><b>{{ active }}</b><span>active bookings</span></div>
+  <div class="stat"><b>₹{{ "{:,}".format(revenue|int) }}</b><span>billed so far (incl. GST)</span></div>
+</div>
+<a class="btn" href="{{ url_for('book') }}">Book a room</a>
+<a class="btn alt" href="{{ url_for('rooms') }}">See rooms</a>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Reservations · Hotel Desk{% endblock %}
+{% block content %}
+<h1>Reservations</h1>
+<form method="get" class="filters">
+  <input name="q" value="{{ q }}" placeholder="Search by guest name or phone" aria-label="Search reservations" style="max-width:320px">
+  <button type="submit">Search</button>
+</form>
+<div class="wrap"><table>
+  <tr><th>ID</th><th>Guest</th><th>Phone</th><th>Room</th><th>Check-in</th><th>Check-out</th><th>Status</th><th></th></tr>
+  {% for r in items %}
+  <tr>
+    <td>{{ r.reservation_id }}</td><td>{{ r.name }}</td><td>{{ r.phone }}</td>
+    <td>{{ r.room_number }} ({{ r.room_type }})</td>
+    <td>{{ r.check_in }}</td><td>{{ r.check_out }}</td>
+    <td><span class="tag {{ r.status.split()[0] }}">{{ r.status }}</span></td>
+    <td>
+      {% if r.status != 'Cancelled' %}<a class="btn small alt" href="{{ url_for('bill', rid=r.reservation_id) }}">Bill</a>{% endif %}
+      {% if r.status == 'Booked' %}
+      <form class="inline" method="post" action="{{ url_for('checkout', rid=r.reservation_id) }}"><button class="small">Check out</button></form>
+      <form class="inline" method="post" action="{{ url_for('cancel', rid=r.reservation_id) }}" onsubmit="return confirm('Cancel this reservation?')"><button class="small warn">Cancel</button></form>
+      {% endif %}
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="8">No reservations found. <a href="{{ url_for('book') }}">Make the first booking</a>.</td></tr>
+  {% endfor %}
+</table></div>
+{% endblock %}

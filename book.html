@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}New booking · Hotel Desk{% endblock %}
+{% block content %}
+<h1>New booking</h1>
+{% if not rooms %}
+  <div class="card">Every room is booked right now. Check out a guest to free a room.</div>
+{% else %}
+<form method="post" class="card">
+  <label for="name">Guest name</label>
+  <input id="name" name="name" required value="{{ request.form.get('name','') }}">
+  <label for="phone">Phone number</label>
+  <input id="phone" name="phone" inputmode="numeric" pattern="[0-9]{10,15}" title="10 to 15 digits" required value="{{ request.form.get('phone','') }}">
+  <label for="room_number">Room</label>
+  <select id="room_number" name="room_number" required>
+    {% for r in rooms %}
+    <option value="{{ r.room_number }}">Room {{ r.room_number }} · {{ r.room_type }} · ₹{{ r.price }}/night</option>
+    {% endfor %}
+  </select>
+  <label for="check_in">Check-in</label>
+  <input id="check_in" type="date" name="check_in" min="{{ today }}" required>
+  <label for="check_out">Check-out</label>
+  <input id="check_out" type="date" name="check_out" min="{{ today }}" required>
+  <p><button type="submit">Confirm booking</button></p>
+</form>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Bill #{{ r.reservation_id }} · Hotel Desk{% endblock %}
+{% block content %}
+<h1>Bill for reservation {{ r.reservation_id }}</h1>
+<div class="card">
+  <p><b>{{ r.name }}</b> · {{ r.phone }}<br>
+  Room {{ r.room_number }} ({{ r.room_type }}) · {{ r.check_in }} to {{ r.check_out }}</p>
+  <table class="bill">
+    <tr><th>Item</th><th>Amount</th></tr>
+    <tr><td>₹{{ r.price }} × {{ nights }} night{{ '' if nights == 1 else 's' }}</td><td>₹{{ subtotal }}</td></tr>
+    <tr><td>GST ({{ rate }}%)</td><td>₹{{ gst }}</td></tr>
+    <tr class="total"><td>Total</td><td>₹{{ total }}</td></tr>
+  </table>
+</div>
+<p class="noprint">
+  <button onclick="window.print()">Print bill</button>
+  <a class="btn alt" href="{{ url_for('reservations') }}">Back to reservations</a>
+</p>
+{% endblock %}

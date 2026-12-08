@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Rooms · Hotel Desk{% endblock %}
+{% block content %}
+<h1>Rooms</h1>
+<div class="filters">
+  {% for t in ["All","Single","Double","Suite"] %}
+    <a class="btn small {{ '' if t == selected else 'alt' }}" href="{{ url_for('rooms', type=t) }}">{{ t }}</a>
+  {% endfor %}
+</div>
+<div class="wrap"><table>
+  <tr><th>Room</th><th>Type</th><th>Price per night</th><th>Status</th><th></th></tr>
+  {% for r in rooms %}
+  <tr>
+    <td>{{ r.room_number }}</td><td>{{ r.room_type }}</td><td>₹{{ r.price }}</td>
+    <td><span class="tag {{ 'yes' if r.available else 'no' }}">{{ 'Available' if r.available else 'Occupied' }}</span></td>
+    <td>{% if r.available %}<a class="btn small" href="{{ url_for('book') }}">Book</a>{% endif %}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="5">No rooms of this type.</td></tr>
+  {% endfor %}
+</table></div>
+{% endblock %}
