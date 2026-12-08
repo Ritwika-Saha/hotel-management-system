@@ -1,50 +1,54 @@
 # Hotel Management System
 
-A console-based Hotel Management System built in Python with a MySQL backend. Developed as part of my Class 12 (CBSE) Computer Science curriculum.
+A web app for a hotel front desk: check room availability, book guests, track reservations, check out, and print bills with 12% GST.
+
+**Tech stack:** Python, Flask, MySQL, HTML/CSS, deployed with Docker.
 
 ## Features
+- Dashboard: free rooms, active bookings, total billed
+- Room list with filter by type (Single, Double, Suite)
+- Booking form with date and phone validation
+- Reservation list with search by name or phone
+- Check out and cancel (the room becomes available again)
+- Bill with subtotal, GST and total, ready to print
 
-- **Room Enquiry** — Search available rooms by type (Single/Double/Suite) with live pricing
-- **Room Booking** — Book a room for a customer with check-in/check-out dates; automatically updates room availability
-- **Billing** — Generates a bill for a reservation by calculating total nights stayed × room price, pulling data via SQL joins across rooms and reservations tables
+## Run locally
+1. Install Python 3.10+ and MySQL, then create an empty database:
+   ```sql
+   CREATE DATABASE hotel_management;
+   ```
+2. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. Set your database details (Windows PowerShell: use `$env:DB_PASSWORD="..."`):
+   ```bash
+   export DB_HOST=localhost DB_USER=root DB_PASSWORD=yourpassword DB_NAME=hotel_management
+   ```
+4. Start the app and open http://localhost:8080
+   ```bash
+   python app.py
+   ```
+Tables and sample rooms are created automatically on first run (see also `database.sql`).
 
-## Tech Stack
+## Environment variables
+| Name | Purpose | Default |
+|---|---|---|
+| DB_HOST | MySQL host | localhost |
+| DB_PORT | MySQL port | 3306 |
+| DB_USER | MySQL user | root |
+| DB_PASSWORD | MySQL password | (empty) |
+| DB_NAME | Database name | hotel_management |
+| SECRET_KEY | Flask session key | dev value |
 
-- **Language:** Python
-- **Database:** MySQL
-- **Connector:** `mysql-connector-python` (or `PyMySQL`)
+## Deploy on Google Cloud Run
+```bash
+gcloud run deploy hotel-management --source . --region asia-south1 --allow-unauthenticated \
+  --set-env-vars DB_HOST=...,DB_PORT=...,DB_USER=...,DB_PASSWORD=...,DB_NAME=...
+```
 
-## How It Works
+## Deploy on Render
+Build command `pip install -r requirements.txt`, start command `gunicorn app:app`, plus the environment variables above. Note: free instances sleep when idle, so the first load can take up to a minute.
 
-The system uses three main functions:
-
-1. `enquire_room()` — Queries the `rooms` table for available rooms of a given type
-2. `book_room()` — Checks room availability, inserts a new reservation, and marks the room as unavailable
-3. `generate_bill()` — Joins `reservations` and `rooms` tables to calculate the total bill based on length of stay
-
-## Database Schema (Tables Used)
-
-- `rooms` — room_number, room_type, price, available
-- `reservations` — reservation_id, name, phone, room_number, check_in, check_out
-- `bills` — reservation_id, total_amount
-
-## What I Learned
-
-- Writing parameterized SQL queries to prevent SQL injection
-- Structuring a multi-table relational database (rooms, reservations, bills)
-- Handling dates and calculating durations in Python
-- Connecting Python applications to a MySQL database
-
-## How to Run
-
-1. Set up a MySQL database with the `rooms`, `reservations`, and `bills` tables
-2. Install dependencies: `pip install mysql-connector-python`
-3. Update database credentials in the connection setup
-4. Run the script: `python hms.py`
-
-## Future Improvements
-
-- Add a GUI (Tkinter) instead of console-based interaction
-- Add room cancellation and modification features
-- Add admin login/authentication
-- Export bills as PDF
+## Original version
+The first version of this project was a terminal app (Python + MySQL). This version turns it into a web app.
